@@ -1,0 +1,17 @@
+// in this we need to find the possible angle between hour and minutes
+
+
+
+class Solution {
+public:
+    double angleClock(int hour, int minutes) {
+        //calculate angle relative to 12 0'oclock
+        double minuteAngle = minutes * 6.0;
+        double hourAngle = (hour % 12) * 30.0 + (minutes * 0.5);
+               //find the absolute difference
+        double diff = abs(hourAngle-minuteAngle);
+        //return the smaller angle
+        return min(diff, 360.0 - diff);
+        
+    }
+};
